@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>UBO Ownership Network</title>
+<script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
+
+<style>
+  body { margin: 0; font-family: Arial; }
+  #cy { width: 100vw; height: 100vh; }
+</style>
+</head>
+
+<body>
+<div id="cy"></div>
+
+<script>
+fetch("graph.json")
+.then(res => res.json())
+.then(elements => {
+
+  cytoscape({
+    container: document.getElementById("cy"),
+    elements: elements,
+
+    style: [
+      {
+        selector: "node",
+        style: {
+          "label": "data(label)",
+          "font-size": 10,
+          "text-valign": "center",
+          "color": "#fff"
+        }
+      },
+      {
+        selector: "node[type='key_person']",
+        style: {
+          "background-color": "#8e44ad",
+          "shape": "diamond",
+          "width": 45,
+          "height": 45
+        }
+      },
+      {
+        selector: "node[type='shareholder']",
+        style: {
+          "background-color": "#2980b9",
+          "shape": "round-rectangle",
+          "width": "label",
+          "padding": "6px"
+        }
+      },
+      {
+        selector: "node[type='emiten']",
+        style: {
+          "background-color": "#f1c40f",
+          "shape": "ellipse",
+          "width": 40,
+          "height": 40
+        }
+      },
+      {
+        selector: "edge",
+        style: {
+          "width": "mapData(weight, 0, 100, 1, 6)",
+          "line-color": "#bbb",
+          "target-arrow-color": "#bbb",
+          "target-arrow-shape": "triangle",
+          "curve-style": "bezier"
+        }
+      }
+    ],
+
+    layout: {
+      name: "cose",
+      animate: true,
+      nodeRepulsion: 6000
+    }
+  });
+
+});
+</script>
+</body>
+</html>
